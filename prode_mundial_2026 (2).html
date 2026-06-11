@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prode Mundial 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-900: #0a1f44;
+    --blue-700: #003087;
+    --blue-500: #1A56A0;
+    --blue-300: #5b9bd5;
+    --blue-100: #d6e8f7;
+    --gold:     #f0b429;
+    --gold-dk:  #c9910a;
+    --arg:      #74acd5;
+    --arg-bg:   #e8f2fb;
+    --green:    #1e6b1e;
+    --bg:       #f4f6f9;
+    --surface:  #ffffff;
+    --border:   #dde3ec;
+    --text:     #1a1f2e;
+    --muted:    #6b7385;
+    --radius:   12px;
+    --radius-sm:8px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 4rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--blue-700);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+  .hero-ball {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .points-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.25rem;
+    position: relative;
+  }
+  .legend-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.9);
+  }
+  .legend-pill strong { color: var(--gold); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue-500), var(--gold));
+    border-radius: 100px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .progress-label span { color: var(--blue-700); font-weight: 700; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+  }
+
+  /* ── PERSONAL DATA ── */
+  .personal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .personal-card h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blue-700);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  @media(max-width:480px){ .form-row { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+  }
+  .field input[type=text], .field input[type=email] {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .field input:focus { border-color: var(--blue-500); background: #fff; }
+  .field input.error { border-color: #d9534f; }
+
+  /* ── WEEK HEADER ── */
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+  .week-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blue-700);
+  }
+  .week-dates {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--blue-100);
+    border-radius: 100px;
+    padding: 0.2rem 0.7rem;
+  }
+
+  /* ── MATCH CARD ── */
+  .match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.5rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .match-card.filled {
+    border-color: var(--blue-300);
+  }
+  .match-card.arg-match {
+    border-color: var(--arg);
+    background: var(--arg-bg);
+  }
+  .match-card.arg-match.filled {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(26,86,160,0.1);
+  }
+  .match-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .match-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+  }
+  .match-date { font-size: 0.78rem; color: var(--muted); }
+  .match-group {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--blue-500);
+    background: var(--blue-100);
+    border-radius: 4px;
+    padding: 0.1rem 0.45rem;
+  }
+  .arg-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0c447c;
+    background: #b5d4f4;
+    border-radius: 4px;
+    padding: 0.1rem 0.5rem;
+  }
+  .match-body {
+    display: grid;
+    grid-template-columns: 1fr 36px 1fr;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .team-block {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .team-block.right { flex-direction: row-reverse; }
+  .team-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    flex: 1;
+  }
+  .team-name.visit { text-align: right; }
+  .vs-block {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .goal-input {
+    width: 44px;
+    height: 44px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--blue-700);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .goal-input::-webkit-outer-spin-button,
+  .goal-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .goal-input:focus { border-color: var(--blue-500); background: #fff; }
+  .goal-input.filled { border-color: var(--blue-300); background: #fff; }
+  .goal-input.error { border-color: #d9534f; }
+  .arg-match .goal-input.filled { border-color: var(--blue-500); }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    margin-top: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .submit-section p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--blue-700);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .btn-submit:hover { background: var(--blue-900); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+
+  /* ── MESSAGES ── */
+  .msg {
+    display: none;
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .msg.success {
+    background: #d4edda;
+    border: 1px solid #9bd4a8;
+    color: var(--green);
+  }
+  .msg.error {
+    background: #f8d7da;
+    border: 1px solid #f1a8ad;
+    color: #721c24;
+  }
+  .msg h3 { margin-bottom: 0.4rem; font-size: 1rem; }
+
+  /* ── VALIDATION SUMMARY ── */
+  .val-summary {
+    display: none;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    color: #664d03;
+    margin-bottom: 1rem;
+  }
+
+  /* ── SPINNER ── */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="hero-ball">&#9917;</span>
+  <h1>Prode Mundial 2026</h1>
+  <p>Completá tus 72 pronósticos y enviá tu planilla</p>
+  <div class="points-legend">
+    <span class="legend-pill">Exacto: <strong>3 pts</strong></span>
+    <span class="legend-pill">Resultado: <strong>1 pt</strong></span>
+    <span class="legend-pill">&#127462;&#127479; Exacto ARG: <strong>5 pts</strong></span>
+    <span class="legend-pill">&#127462;&#127479; Resultado ARG: <strong>3 pts</strong></span>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label"><span id="filledCount">0</span> / 72 partidos</span>
+</div>
+
+<div class="container">
+
+  <div class="personal-card">
+    <h2>&#128100; Tus datos</h2>
+    <div class="form-row">
+      <div class="field">
+        <label for="nombre">Nombre y apellido *</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan García" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="ig">Cuenta de Instagram *</label>
+        <input type="text" id="ig" name="ig" placeholder="@tuusuario">
+      </div>
+    </div>
+  </div>
+
+  <div id="matchesContainer">
+<div class="week-header"><span class="week-label">Semana 1</span><span class="week-dates">11–14 Jun</span></div>
+<div class="match-card" data-num="1">
+  <div class="match-meta">
+    <span class="match-num">P1</span>
+    <span class="match-date">11 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">México</span>
+      <input type="number" class="goal-input" id="p1l" name="p1l" min="0" max="20" placeholder="–" aria-label="Goles México">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p1v" name="p1v" min="0" max="20" placeholder="–" aria-label="Goles Sudáfrica">
+      <span class="team-name visit">Sudáfrica</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="2">
+  <div class="match-meta">
+    <span class="match-num">P2</span>
+    <span class="match-date">11 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Corea del Sur</span>
+      <input type="number" class="goal-input" id="p2l" name="p2l" min="0" max="20" placeholder="–" aria-label="Goles Corea del Sur">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p2v" name="p2v" min="0" max="20" placeholder="–" aria-label="Goles Chequia">
+      <span class="team-name visit">Chequia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="3">
+  <div class="match-meta">
+    <span class="match-num">P3</span>
+    <span class="match-date">12 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Canadá</span>
+      <input type="number" class="goal-input" id="p3l" name="p3l" min="0" max="20" placeholder="–" aria-label="Goles Canadá">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p3v" name="p3v" min="0" max="20" placeholder="–" aria-label="Goles Bosnia-Herz.">
+      <span class="team-name visit">Bosnia-Herz.</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="4">
+  <div class="match-meta">
+    <span class="match-num">P4</span>
+    <span class="match-date">12 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Estados Unidos</span>
+      <input type="number" class="goal-input" id="p4l" name="p4l" min="0" max="20" placeholder="–" aria-label="Goles Estados Unidos">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p4v" name="p4v" min="0" max="20" placeholder="–" aria-label="Goles Paraguay">
+      <span class="team-name visit">Paraguay</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="5">
+  <div class="match-meta">
+    <span class="match-num">P5</span>
+    <span class="match-date">13 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Qatar</span>
+      <input type="number" class="goal-input" id="p5l" name="p5l" min="0" max="20" placeholder="–" aria-label="Goles Qatar">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p5v" name="p5v" min="0" max="20" placeholder="–" aria-label="Goles Suiza">
+      <span class="team-name visit">Suiza</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="6">
+  <div class="match-meta">
+    <span class="match-num">P6</span>
+    <span class="match-date">13 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Brasil</span>
+      <input type="number" class="goal-input" id="p6l" name="p6l" min="0" max="20" placeholder="–" aria-label="Goles Brasil">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p6v" name="p6v" min="0" max="20" placeholder="–" aria-label="Goles Marruecos">
+      <span class="team-name visit">Marruecos</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="7">
+  <div class="match-meta">
+    <span class="match-num">P7</span>
+    <span class="match-date">13 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Haití</span>
+      <input type="number" class="goal-input" id="p7l" name="p7l" min="0" max="20" placeholder="–" aria-label="Goles Haití">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p7v" name="p7v" min="0" max="20" placeholder="–" aria-label="Goles Escocia">
+      <span class="team-name visit">Escocia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="8">
+  <div class="match-meta">
+    <span class="match-num">P8</span>
+    <span class="match-date">14 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Australia</span>
+      <input type="number" class="goal-input" id="p8l" name="p8l" min="0" max="20" placeholder="–" aria-label="Goles Australia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p8v" name="p8v" min="0" max="20" placeholder="–" aria-label="Goles Turquía">
+      <span class="team-name visit">Turquía</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="9">
+  <div class="match-meta">
+    <span class="match-num">P9</span>
+    <span class="match-date">14 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Alemania</span>
+      <input type="number" class="goal-input" id="p9l" name="p9l" min="0" max="20" placeholder="–" aria-label="Goles Alemania">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p9v" name="p9v" min="0" max="20" placeholder="–" aria-label="Goles Curazao">
+      <span class="team-name visit">Curazao</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="10">
+  <div class="match-meta">
+    <span class="match-num">P10</span>
+    <span class="match-date">14 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Costa de Marfil</span>
+      <input type="number" class="goal-input" id="p10l" name="p10l" min="0" max="20" placeholder="–" aria-label="Goles Costa de Marfil">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p10v" name="p10v" min="0" max="20" placeholder="–" aria-label="Goles Ecuador">
+      <span class="team-name visit">Ecuador</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="11">
+  <div class="match-meta">
+    <span class="match-num">P11</span>
+    <span class="match-date">14 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Países Bajos</span>
+      <input type="number" class="goal-input" id="p11l" name="p11l" min="0" max="20" placeholder="–" aria-label="Goles Países Bajos">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p11v" name="p11v" min="0" max="20" placeholder="–" aria-label="Goles Japón">
+      <span class="team-name visit">Japón</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="12">
+  <div class="match-meta">
+    <span class="match-num">P12</span>
+    <span class="match-date">14 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Suecia</span>
+      <input type="number" class="goal-input" id="p12l" name="p12l" min="0" max="20" placeholder="–" aria-label="Goles Suecia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p12v" name="p12v" min="0" max="20" placeholder="–" aria-label="Goles Túnez">
+      <span class="team-name visit">Túnez</span>
+    </div>
+  </div>
+</div>
+<div class="week-header"><span class="week-label">Semana 2</span><span class="week-dates">15–17 Jun</span></div>
+<div class="match-card" data-num="13">
+  <div class="match-meta">
+    <span class="match-num">P13</span>
+    <span class="match-date">15 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Arabia Saudita</span>
+      <input type="number" class="goal-input" id="p13l" name="p13l" min="0" max="20" placeholder="–" aria-label="Goles Arabia Saudita">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p13v" name="p13v" min="0" max="20" placeholder="–" aria-label="Goles Uruguay">
+      <span class="team-name visit">Uruguay</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="14">
+  <div class="match-meta">
+    <span class="match-num">P14</span>
+    <span class="match-date">15 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">España</span>
+      <input type="number" class="goal-input" id="p14l" name="p14l" min="0" max="20" placeholder="–" aria-label="Goles España">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p14v" name="p14v" min="0" max="20" placeholder="–" aria-label="Goles Cabo Verde">
+      <span class="team-name visit">Cabo Verde</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="15">
+  <div class="match-meta">
+    <span class="match-num">P15</span>
+    <span class="match-date">15 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Bélgica</span>
+      <input type="number" class="goal-input" id="p15l" name="p15l" min="0" max="20" placeholder="–" aria-label="Goles Bélgica">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p15v" name="p15v" min="0" max="20" placeholder="–" aria-label="Goles Egipto">
+      <span class="team-name visit">Egipto</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="16">
+  <div class="match-meta">
+    <span class="match-num">P16</span>
+    <span class="match-date">15 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Irán</span>
+      <input type="number" class="goal-input" id="p16l" name="p16l" min="0" max="20" placeholder="–" aria-label="Goles Irán">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p16v" name="p16v" min="0" max="20" placeholder="–" aria-label="Goles Nueva Zelanda">
+      <span class="team-name visit">Nueva Zelanda</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="17">
+  <div class="match-meta">
+    <span class="match-num">P17</span>
+    <span class="match-date">16 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Francia</span>
+      <input type="number" class="goal-input" id="p17l" name="p17l" min="0" max="20" placeholder="–" aria-label="Goles Francia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p17v" name="p17v" min="0" max="20" placeholder="–" aria-label="Goles Senegal">
+      <span class="team-name visit">Senegal</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="18">
+  <div class="match-meta">
+    <span class="match-num">P18</span>
+    <span class="match-date">16 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Irak</span>
+      <input type="number" class="goal-input" id="p18l" name="p18l" min="0" max="20" placeholder="–" aria-label="Goles Irak">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p18v" name="p18v" min="0" max="20" placeholder="–" aria-label="Goles Noruega">
+      <span class="team-name visit">Noruega</span>
+    </div>
+  </div>
+</div>
+<div class="match-card arg-match" data-num="19">
+  <div class="match-meta">
+    <span class="match-num">P19</span>
+    <span class="match-date">16 Jun</span>
+    <span class="match-group">Grupo J</span>
+    <span class="arg-badge">&#127462;&#127479; Argentina juega</span>
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Argentina</span>
+      <input type="number" class="goal-input" id="p19l" name="p19l" min="0" max="20" placeholder="–" aria-label="Goles Argentina">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p19v" name="p19v" min="0" max="20" placeholder="–" aria-label="Goles Argelia">
+      <span class="team-name visit">Argelia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="20">
+  <div class="match-meta">
+    <span class="match-num">P20</span>
+    <span class="match-date">16 Jun</span>
+    <span class="match-group">Grupo J</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Austria</span>
+      <input type="number" class="goal-input" id="p20l" name="p20l" min="0" max="20" placeholder="–" aria-label="Goles Austria">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p20v" name="p20v" min="0" max="20" placeholder="–" aria-label="Goles Jordania">
+      <span class="team-name visit">Jordania</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="21">
+  <div class="match-meta">
+    <span class="match-num">P21</span>
+    <span class="match-date">17 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Inglaterra</span>
+      <input type="number" class="goal-input" id="p21l" name="p21l" min="0" max="20" placeholder="–" aria-label="Goles Inglaterra">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p21v" name="p21v" min="0" max="20" placeholder="–" aria-label="Goles Ghana">
+      <span class="team-name visit">Ghana</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="22">
+  <div class="match-meta">
+    <span class="match-num">P22</span>
+    <span class="match-date">17 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Panamá</span>
+      <input type="number" class="goal-input" id="p22l" name="p22l" min="0" max="20" placeholder="–" aria-label="Goles Panamá">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p22v" name="p22v" min="0" max="20" placeholder="–" aria-label="Goles Croacia">
+      <span class="team-name visit">Croacia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="23">
+  <div class="match-meta">
+    <span class="match-num">P23</span>
+    <span class="match-date">17 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Portugal</span>
+      <input type="number" class="goal-input" id="p23l" name="p23l" min="0" max="20" placeholder="–" aria-label="Goles Portugal">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p23v" name="p23v" min="0" max="20" placeholder="–" aria-label="Goles Uzbekistán">
+      <span class="team-name visit">Uzbekistán</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="24">
+  <div class="match-meta">
+    <span class="match-num">P24</span>
+    <span class="match-date">17 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Colombia</span>
+      <input type="number" class="goal-input" id="p24l" name="p24l" min="0" max="20" placeholder="–" aria-label="Goles Colombia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p24v" name="p24v" min="0" max="20" placeholder="–" aria-label="Goles DR Congo">
+      <span class="team-name visit">DR Congo</span>
+    </div>
+  </div>
+</div>
+<div class="week-header"><span class="week-label">Semana 3</span><span class="week-dates">21–23 Jun</span></div>
+<div class="match-card" data-num="25">
+  <div class="match-meta">
+    <span class="match-num">P25</span>
+    <span class="match-date">21 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Sudáfrica</span>
+      <input type="number" class="goal-input" id="p25l" name="p25l" min="0" max="20" placeholder="–" aria-label="Goles Sudáfrica">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p25v" name="p25v" min="0" max="20" placeholder="–" aria-label="Goles Chequia">
+      <span class="team-name visit">Chequia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="26">
+  <div class="match-meta">
+    <span class="match-num">P26</span>
+    <span class="match-date">21 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">México</span>
+      <input type="number" class="goal-input" id="p26l" name="p26l" min="0" max="20" placeholder="–" aria-label="Goles México">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p26v" name="p26v" min="0" max="20" placeholder="–" aria-label="Goles Corea del Sur">
+      <span class="team-name visit">Corea del Sur</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="27">
+  <div class="match-meta">
+    <span class="match-num">P27</span>
+    <span class="match-date">21 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Bosnia-Herz.</span>
+      <input type="number" class="goal-input" id="p27l" name="p27l" min="0" max="20" placeholder="–" aria-label="Goles Bosnia-Herz.">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p27v" name="p27v" min="0" max="20" placeholder="–" aria-label="Goles Qatar">
+      <span class="team-name visit">Qatar</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="28">
+  <div class="match-meta">
+    <span class="match-num">P28</span>
+    <span class="match-date">22 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Suiza</span>
+      <input type="number" class="goal-input" id="p28l" name="p28l" min="0" max="20" placeholder="–" aria-label="Goles Suiza">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p28v" name="p28v" min="0" max="20" placeholder="–" aria-label="Goles Canadá">
+      <span class="team-name visit">Canadá</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="29">
+  <div class="match-meta">
+    <span class="match-num">P29</span>
+    <span class="match-date">22 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Marruecos</span>
+      <input type="number" class="goal-input" id="p29l" name="p29l" min="0" max="20" placeholder="–" aria-label="Goles Marruecos">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p29v" name="p29v" min="0" max="20" placeholder="–" aria-label="Goles Haití">
+      <span class="team-name visit">Haití</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="30">
+  <div class="match-meta">
+    <span class="match-num">P30</span>
+    <span class="match-date">22 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Escocia</span>
+      <input type="number" class="goal-input" id="p30l" name="p30l" min="0" max="20" placeholder="–" aria-label="Goles Escocia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p30v" name="p30v" min="0" max="20" placeholder="–" aria-label="Goles Brasil">
+      <span class="team-name visit">Brasil</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="31">
+  <div class="match-meta">
+    <span class="match-num">P31</span>
+    <span class="match-date">22 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Turquía</span>
+      <input type="number" class="goal-input" id="p31l" name="p31l" min="0" max="20" placeholder="–" aria-label="Goles Turquía">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p31v" name="p31v" min="0" max="20" placeholder="–" aria-label="Goles Estados Unidos">
+      <span class="team-name visit">Estados Unidos</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="32">
+  <div class="match-meta">
+    <span class="match-num">P32</span>
+    <span class="match-date">22 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Paraguay</span>
+      <input type="number" class="goal-input" id="p32l" name="p32l" min="0" max="20" placeholder="–" aria-label="Goles Paraguay">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p32v" name="p32v" min="0" max="20" placeholder="–" aria-label="Goles Australia">
+      <span class="team-name visit">Australia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="33">
+  <div class="match-meta">
+    <span class="match-num">P33</span>
+    <span class="match-date">23 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Curazao</span>
+      <input type="number" class="goal-input" id="p33l" name="p33l" min="0" max="20" placeholder="–" aria-label="Goles Curazao">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p33v" name="p33v" min="0" max="20" placeholder="–" aria-label="Goles Costa de Marfil">
+      <span class="team-name visit">Costa de Marfil</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="34">
+  <div class="match-meta">
+    <span class="match-num">P34</span>
+    <span class="match-date">23 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Ecuador</span>
+      <input type="number" class="goal-input" id="p34l" name="p34l" min="0" max="20" placeholder="–" aria-label="Goles Ecuador">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p34v" name="p34v" min="0" max="20" placeholder="–" aria-label="Goles Alemania">
+      <span class="team-name visit">Alemania</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="35">
+  <div class="match-meta">
+    <span class="match-num">P35</span>
+    <span class="match-date">23 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Japón</span>
+      <input type="number" class="goal-input" id="p35l" name="p35l" min="0" max="20" placeholder="–" aria-label="Goles Japón">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p35v" name="p35v" min="0" max="20" placeholder="–" aria-label="Goles Suecia">
+      <span class="team-name visit">Suecia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="36">
+  <div class="match-meta">
+    <span class="match-num">P36</span>
+    <span class="match-date">23 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Túnez</span>
+      <input type="number" class="goal-input" id="p36l" name="p36l" min="0" max="20" placeholder="–" aria-label="Goles Túnez">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p36v" name="p36v" min="0" max="20" placeholder="–" aria-label="Goles Países Bajos">
+      <span class="team-name visit">Países Bajos</span>
+    </div>
+  </div>
+</div>
+<div class="week-header"><span class="week-label">Semana 4</span><span class="week-dates">24–26 Jun</span></div>
+<div class="match-card" data-num="37">
+  <div class="match-meta">
+    <span class="match-num">P37</span>
+    <span class="match-date">24 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Egipto</span>
+      <input type="number" class="goal-input" id="p37l" name="p37l" min="0" max="20" placeholder="–" aria-label="Goles Egipto">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p37v" name="p37v" min="0" max="20" placeholder="–" aria-label="Goles Irán">
+      <span class="team-name visit">Irán</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="38">
+  <div class="match-meta">
+    <span class="match-num">P38</span>
+    <span class="match-date">24 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Nueva Zelanda</span>
+      <input type="number" class="goal-input" id="p38l" name="p38l" min="0" max="20" placeholder="–" aria-label="Goles Nueva Zelanda">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p38v" name="p38v" min="0" max="20" placeholder="–" aria-label="Goles Bélgica">
+      <span class="team-name visit">Bélgica</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="39">
+  <div class="match-meta">
+    <span class="match-num">P39</span>
+    <span class="match-date">24 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Cabo Verde</span>
+      <input type="number" class="goal-input" id="p39l" name="p39l" min="0" max="20" placeholder="–" aria-label="Goles Cabo Verde">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p39v" name="p39v" min="0" max="20" placeholder="–" aria-label="Goles Arabia Saudita">
+      <span class="team-name visit">Arabia Saudita</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="40">
+  <div class="match-meta">
+    <span class="match-num">P40</span>
+    <span class="match-date">24 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Uruguay</span>
+      <input type="number" class="goal-input" id="p40l" name="p40l" min="0" max="20" placeholder="–" aria-label="Goles Uruguay">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p40v" name="p40v" min="0" max="20" placeholder="–" aria-label="Goles España">
+      <span class="team-name visit">España</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="41">
+  <div class="match-meta">
+    <span class="match-num">P41</span>
+    <span class="match-date">25 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Senegal</span>
+      <input type="number" class="goal-input" id="p41l" name="p41l" min="0" max="20" placeholder="–" aria-label="Goles Senegal">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p41v" name="p41v" min="0" max="20" placeholder="–" aria-label="Goles Irak">
+      <span class="team-name visit">Irak</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="42">
+  <div class="match-meta">
+    <span class="match-num">P42</span>
+    <span class="match-date">25 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Noruega</span>
+      <input type="number" class="goal-input" id="p42l" name="p42l" min="0" max="20" placeholder="–" aria-label="Goles Noruega">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p42v" name="p42v" min="0" max="20" placeholder="–" aria-label="Goles Francia">
+      <span class="team-name visit">Francia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="43">
+  <div class="match-meta">
+    <span class="match-num">P43</span>
+    <span class="match-date">25 Jun</span>
+    <span class="match-group">Grupo J</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Argelia</span>
+      <input type="number" class="goal-input" id="p43l" name="p43l" min="0" max="20" placeholder="–" aria-label="Goles Argelia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p43v" name="p43v" min="0" max="20" placeholder="–" aria-label="Goles Austria">
+      <span class="team-name visit">Austria</span>
+    </div>
+  </div>
+</div>
+<div class="match-card arg-match" data-num="44">
+  <div class="match-meta">
+    <span class="match-num">P44</span>
+    <span class="match-date">25 Jun</span>
+    <span class="match-group">Grupo J</span>
+    <span class="arg-badge">&#127462;&#127479; Argentina juega</span>
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Jordania</span>
+      <input type="number" class="goal-input" id="p44l" name="p44l" min="0" max="20" placeholder="–" aria-label="Goles Jordania">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p44v" name="p44v" min="0" max="20" placeholder="–" aria-label="Goles Argentina">
+      <span class="team-name visit">Argentina</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="45">
+  <div class="match-meta">
+    <span class="match-num">P45</span>
+    <span class="match-date">26 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Uzbekistán</span>
+      <input type="number" class="goal-input" id="p45l" name="p45l" min="0" max="20" placeholder="–" aria-label="Goles Uzbekistán">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p45v" name="p45v" min="0" max="20" placeholder="–" aria-label="Goles Colombia">
+      <span class="team-name visit">Colombia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="46">
+  <div class="match-meta">
+    <span class="match-num">P46</span>
+    <span class="match-date">26 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">DR Congo</span>
+      <input type="number" class="goal-input" id="p46l" name="p46l" min="0" max="20" placeholder="–" aria-label="Goles DR Congo">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p46v" name="p46v" min="0" max="20" placeholder="–" aria-label="Goles Portugal">
+      <span class="team-name visit">Portugal</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="47">
+  <div class="match-meta">
+    <span class="match-num">P47</span>
+    <span class="match-date">26 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Croacia</span>
+      <input type="number" class="goal-input" id="p47l" name="p47l" min="0" max="20" placeholder="–" aria-label="Goles Croacia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p47v" name="p47v" min="0" max="20" placeholder="–" aria-label="Goles Inglaterra">
+      <span class="team-name visit">Inglaterra</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="48">
+  <div class="match-meta">
+    <span class="match-num">P48</span>
+    <span class="match-date">26 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Ghana</span>
+      <input type="number" class="goal-input" id="p48l" name="p48l" min="0" max="20" placeholder="–" aria-label="Goles Ghana">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p48v" name="p48v" min="0" max="20" placeholder="–" aria-label="Goles Panamá">
+      <span class="team-name visit">Panamá</span>
+    </div>
+  </div>
+</div>
+<div class="week-header"><span class="week-label">Semana 5</span><span class="week-dates">27 Jun</span></div>
+<div class="match-card" data-num="49">
+  <div class="match-meta">
+    <span class="match-num">P49</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Chequia</span>
+      <input type="number" class="goal-input" id="p49l" name="p49l" min="0" max="20" placeholder="–" aria-label="Goles Chequia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p49v" name="p49v" min="0" max="20" placeholder="–" aria-label="Goles México">
+      <span class="team-name visit">México</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="50">
+  <div class="match-meta">
+    <span class="match-num">P50</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo A</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Sudáfrica</span>
+      <input type="number" class="goal-input" id="p50l" name="p50l" min="0" max="20" placeholder="–" aria-label="Goles Sudáfrica">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p50v" name="p50v" min="0" max="20" placeholder="–" aria-label="Goles Corea del Sur">
+      <span class="team-name visit">Corea del Sur</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="51">
+  <div class="match-meta">
+    <span class="match-num">P51</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Qatar</span>
+      <input type="number" class="goal-input" id="p51l" name="p51l" min="0" max="20" placeholder="–" aria-label="Goles Qatar">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p51v" name="p51v" min="0" max="20" placeholder="–" aria-label="Goles Canadá">
+      <span class="team-name visit">Canadá</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="52">
+  <div class="match-meta">
+    <span class="match-num">P52</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo B</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Bosnia-Herz.</span>
+      <input type="number" class="goal-input" id="p52l" name="p52l" min="0" max="20" placeholder="–" aria-label="Goles Bosnia-Herz.">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p52v" name="p52v" min="0" max="20" placeholder="–" aria-label="Goles Suiza">
+      <span class="team-name visit">Suiza</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="53">
+  <div class="match-meta">
+    <span class="match-num">P53</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Marruecos</span>
+      <input type="number" class="goal-input" id="p53l" name="p53l" min="0" max="20" placeholder="–" aria-label="Goles Marruecos">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p53v" name="p53v" min="0" max="20" placeholder="–" aria-label="Goles Escocia">
+      <span class="team-name visit">Escocia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="54">
+  <div class="match-meta">
+    <span class="match-num">P54</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo C</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Haití</span>
+      <input type="number" class="goal-input" id="p54l" name="p54l" min="0" max="20" placeholder="–" aria-label="Goles Haití">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p54v" name="p54v" min="0" max="20" placeholder="–" aria-label="Goles Brasil">
+      <span class="team-name visit">Brasil</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="55">
+  <div class="match-meta">
+    <span class="match-num">P55</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Turquía</span>
+      <input type="number" class="goal-input" id="p55l" name="p55l" min="0" max="20" placeholder="–" aria-label="Goles Turquía">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p55v" name="p55v" min="0" max="20" placeholder="–" aria-label="Goles Paraguay">
+      <span class="team-name visit">Paraguay</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="56">
+  <div class="match-meta">
+    <span class="match-num">P56</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo D</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Australia</span>
+      <input type="number" class="goal-input" id="p56l" name="p56l" min="0" max="20" placeholder="–" aria-label="Goles Australia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p56v" name="p56v" min="0" max="20" placeholder="–" aria-label="Goles Estados Unidos">
+      <span class="team-name visit">Estados Unidos</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="57">
+  <div class="match-meta">
+    <span class="match-num">P57</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Curazao</span>
+      <input type="number" class="goal-input" id="p57l" name="p57l" min="0" max="20" placeholder="–" aria-label="Goles Curazao">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p57v" name="p57v" min="0" max="20" placeholder="–" aria-label="Goles Ecuador">
+      <span class="team-name visit">Ecuador</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="58">
+  <div class="match-meta">
+    <span class="match-num">P58</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo E</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Costa de Marfil</span>
+      <input type="number" class="goal-input" id="p58l" name="p58l" min="0" max="20" placeholder="–" aria-label="Goles Costa de Marfil">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p58v" name="p58v" min="0" max="20" placeholder="–" aria-label="Goles Alemania">
+      <span class="team-name visit">Alemania</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="59">
+  <div class="match-meta">
+    <span class="match-num">P59</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Japón</span>
+      <input type="number" class="goal-input" id="p59l" name="p59l" min="0" max="20" placeholder="–" aria-label="Goles Japón">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p59v" name="p59v" min="0" max="20" placeholder="–" aria-label="Goles Túnez">
+      <span class="team-name visit">Túnez</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="60">
+  <div class="match-meta">
+    <span class="match-num">P60</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo F</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Suecia</span>
+      <input type="number" class="goal-input" id="p60l" name="p60l" min="0" max="20" placeholder="–" aria-label="Goles Suecia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p60v" name="p60v" min="0" max="20" placeholder="–" aria-label="Goles Países Bajos">
+      <span class="team-name visit">Países Bajos</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="61">
+  <div class="match-meta">
+    <span class="match-num">P61</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Egipto</span>
+      <input type="number" class="goal-input" id="p61l" name="p61l" min="0" max="20" placeholder="–" aria-label="Goles Egipto">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p61v" name="p61v" min="0" max="20" placeholder="–" aria-label="Goles Nueva Zelanda">
+      <span class="team-name visit">Nueva Zelanda</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="62">
+  <div class="match-meta">
+    <span class="match-num">P62</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo G</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Irán</span>
+      <input type="number" class="goal-input" id="p62l" name="p62l" min="0" max="20" placeholder="–" aria-label="Goles Irán">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p62v" name="p62v" min="0" max="20" placeholder="–" aria-label="Goles Bélgica">
+      <span class="team-name visit">Bélgica</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="63">
+  <div class="match-meta">
+    <span class="match-num">P63</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Cabo Verde</span>
+      <input type="number" class="goal-input" id="p63l" name="p63l" min="0" max="20" placeholder="–" aria-label="Goles Cabo Verde">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p63v" name="p63v" min="0" max="20" placeholder="–" aria-label="Goles Uruguay">
+      <span class="team-name visit">Uruguay</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="64">
+  <div class="match-meta">
+    <span class="match-num">P64</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo H</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Arabia Saudita</span>
+      <input type="number" class="goal-input" id="p64l" name="p64l" min="0" max="20" placeholder="–" aria-label="Goles Arabia Saudita">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p64v" name="p64v" min="0" max="20" placeholder="–" aria-label="Goles España">
+      <span class="team-name visit">España</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="65">
+  <div class="match-meta">
+    <span class="match-num">P65</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Senegal</span>
+      <input type="number" class="goal-input" id="p65l" name="p65l" min="0" max="20" placeholder="–" aria-label="Goles Senegal">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p65v" name="p65v" min="0" max="20" placeholder="–" aria-label="Goles Noruega">
+      <span class="team-name visit">Noruega</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="66">
+  <div class="match-meta">
+    <span class="match-num">P66</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo I</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Irak</span>
+      <input type="number" class="goal-input" id="p66l" name="p66l" min="0" max="20" placeholder="–" aria-label="Goles Irak">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p66v" name="p66v" min="0" max="20" placeholder="–" aria-label="Goles Francia">
+      <span class="team-name visit">Francia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="67">
+  <div class="match-meta">
+    <span class="match-num">P67</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo J</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Argelia</span>
+      <input type="number" class="goal-input" id="p67l" name="p67l" min="0" max="20" placeholder="–" aria-label="Goles Argelia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p67v" name="p67v" min="0" max="20" placeholder="–" aria-label="Goles Jordania">
+      <span class="team-name visit">Jordania</span>
+    </div>
+  </div>
+</div>
+<div class="match-card arg-match" data-num="68">
+  <div class="match-meta">
+    <span class="match-num">P68</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo J</span>
+    <span class="arg-badge">&#127462;&#127479; Argentina juega</span>
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Austria</span>
+      <input type="number" class="goal-input" id="p68l" name="p68l" min="0" max="20" placeholder="–" aria-label="Goles Austria">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p68v" name="p68v" min="0" max="20" placeholder="–" aria-label="Goles Argentina">
+      <span class="team-name visit">Argentina</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="69">
+  <div class="match-meta">
+    <span class="match-num">P69</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Uzbekistán</span>
+      <input type="number" class="goal-input" id="p69l" name="p69l" min="0" max="20" placeholder="–" aria-label="Goles Uzbekistán">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p69v" name="p69v" min="0" max="20" placeholder="–" aria-label="Goles DR Congo">
+      <span class="team-name visit">DR Congo</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="70">
+  <div class="match-meta">
+    <span class="match-num">P70</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo K</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Colombia</span>
+      <input type="number" class="goal-input" id="p70l" name="p70l" min="0" max="20" placeholder="–" aria-label="Goles Colombia">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p70v" name="p70v" min="0" max="20" placeholder="–" aria-label="Goles Portugal">
+      <span class="team-name visit">Portugal</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="71">
+  <div class="match-meta">
+    <span class="match-num">P71</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Ghana</span>
+      <input type="number" class="goal-input" id="p71l" name="p71l" min="0" max="20" placeholder="–" aria-label="Goles Ghana">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p71v" name="p71v" min="0" max="20" placeholder="–" aria-label="Goles Croacia">
+      <span class="team-name visit">Croacia</span>
+    </div>
+  </div>
+</div>
+<div class="match-card" data-num="72">
+  <div class="match-meta">
+    <span class="match-num">P72</span>
+    <span class="match-date">27 Jun</span>
+    <span class="match-group">Grupo L</span>
+    
+  </div>
+  <div class="match-body">
+    <div class="team-block">
+      <span class="team-name local">Panamá</span>
+      <input type="number" class="goal-input" id="p72l" name="p72l" min="0" max="20" placeholder="–" aria-label="Goles Panamá">
+    </div>
+    <div class="vs-block">vs</div>
+    <div class="team-block right">
+      <input type="number" class="goal-input" id="p72v" name="p72v" min="0" max="20" placeholder="–" aria-label="Goles Inglaterra">
+      <span class="team-name visit">Inglaterra</span>
+    </div>
+  </div>
+</div>
+  </div>
+
+  <div class="submit-section">
+    <div class="val-summary" id="valSummary"></div>
+    <p>Al enviar, recibirás una copia en tu mail y Nico también. Asegurate de completar todos los partidos.</p>
+    <button class="btn-submit" id="btnSubmit" onclick="submitProde()">
+      <span id="btnText">Enviar mi prode &#128231;</span>
+    </button>
+    <div class="msg" id="msgSuccess">
+      <h3>&#127881; ¡Pronóstico enviado!</h3>
+      <span id="successDetail"></span>
+      <div style="margin-top:1rem;">
+        <button class="btn-submit" style="background:#1e6b1e;font-size:0.9rem;padding:0.7rem 1.4rem;" onclick="descargarComprobante()">
+          &#128247; Descargar comprobante como imagen
+        </button>
+      </div>
+    </div>
+    <div class="msg" id="msgError">
+      <h3>&#9888; Error al enviar</h3>
+      <span id="errorDetail"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Comprobante oculto para capturar como imagen -->
+<div id="comprobante" style="position:fixed;left:-9999px;top:0;width:640px;background:#f4f6f9;padding:20px;font-family:Arial,sans-serif;"></div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const TOTAL = 72;
+const ADMIN_MAIL = "nico.eze.garcia@gmail.com";
+
+const partidos = [[1, "11 Jun", "A", "M\u00e9xico", "Sud\u00e1frica", false], [2, "11 Jun", "A", "Corea del Sur", "Chequia", false], [3, "12 Jun", "B", "Canad\u00e1", "Bosnia-Herz.", false], [4, "12 Jun", "D", "Estados Unidos", "Paraguay", false], [5, "13 Jun", "B", "Qatar", "Suiza", false], [6, "13 Jun", "C", "Brasil", "Marruecos", false], [7, "13 Jun", "C", "Hait\u00ed", "Escocia", false], [8, "14 Jun", "D", "Australia", "Turqu\u00eda", false], [9, "14 Jun", "E", "Alemania", "Curazao", false], [10, "14 Jun", "E", "Costa de Marfil", "Ecuador", false], [11, "14 Jun", "F", "Pa\u00edses Bajos", "Jap\u00f3n", false], [12, "14 Jun", "F", "Suecia", "T\u00fanez", false], [13, "15 Jun", "H", "Arabia Saudita", "Uruguay", false], [14, "15 Jun", "H", "Espa\u00f1a", "Cabo Verde", false], [15, "15 Jun", "G", "B\u00e9lgica", "Egipto", false], [16, "15 Jun", "G", "Ir\u00e1n", "Nueva Zelanda", false], [17, "16 Jun", "I", "Francia", "Senegal", false], [18, "16 Jun", "I", "Irak", "Noruega", false], [19, "16 Jun", "J", "Argentina", "Argelia", true], [20, "16 Jun", "J", "Austria", "Jordania", false], [21, "17 Jun", "L", "Inglaterra", "Ghana", false], [22, "17 Jun", "L", "Panam\u00e1", "Croacia", false], [23, "17 Jun", "K", "Portugal", "Uzbekist\u00e1n", false], [24, "17 Jun", "K", "Colombia", "DR Congo", false], [25, "21 Jun", "A", "Sud\u00e1frica", "Chequia", false], [26, "21 Jun", "A", "M\u00e9xico", "Corea del Sur", false], [27, "21 Jun", "B", "Bosnia-Herz.", "Qatar", false], [28, "22 Jun", "B", "Suiza", "Canad\u00e1", false], [29, "22 Jun", "C", "Marruecos", "Hait\u00ed", false], [30, "22 Jun", "C", "Escocia", "Brasil", false], [31, "22 Jun", "D", "Turqu\u00eda", "Estados Unidos", false], [32, "22 Jun", "D", "Paraguay", "Australia", false], [33, "23 Jun", "E", "Curazao", "Costa de Marfil", false], [34, "23 Jun", "E", "Ecuador", "Alemania", false], [35, "23 Jun", "F", "Jap\u00f3n", "Suecia", false], [36, "23 Jun", "F", "T\u00fanez", "Pa\u00edses Bajos", false], [37, "24 Jun", "G", "Egipto", "Ir\u00e1n", false], [38, "24 Jun", "G", "Nueva Zelanda", "B\u00e9lgica", false], [39, "24 Jun", "H", "Cabo Verde", "Arabia Saudita", false], [40, "24 Jun", "H", "Uruguay", "Espa\u00f1a", false], [41, "25 Jun", "I", "Senegal", "Irak", false], [42, "25 Jun", "I", "Noruega", "Francia", false], [43, "25 Jun", "J", "Argelia", "Austria", false], [44, "25 Jun", "J", "Jordania", "Argentina", true], [45, "26 Jun", "K", "Uzbekist\u00e1n", "Colombia", false], [46, "26 Jun", "K", "DR Congo", "Portugal", false], [47, "26 Jun", "L", "Croacia", "Inglaterra", false], [48, "26 Jun", "L", "Ghana", "Panam\u00e1", false], [49, "27 Jun", "A", "Chequia", "M\u00e9xico", false], [50, "27 Jun", "A", "Sud\u00e1frica", "Corea del Sur", false], [51, "27 Jun", "B", "Qatar", "Canad\u00e1", false], [52, "27 Jun", "B", "Bosnia-Herz.", "Suiza", false], [53, "27 Jun", "C", "Marruecos", "Escocia", false], [54, "27 Jun", "C", "Hait\u00ed", "Brasil", false], [55, "27 Jun", "D", "Turqu\u00eda", "Paraguay", false], [56, "27 Jun", "D", "Australia", "Estados Unidos", false], [57, "27 Jun", "E", "Curazao", "Ecuador", false], [58, "27 Jun", "E", "Costa de Marfil", "Alemania", false], [59, "27 Jun", "F", "Jap\u00f3n", "T\u00fanez", false], [60, "27 Jun", "F", "Suecia", "Pa\u00edses Bajos", false], [61, "27 Jun", "G", "Egipto", "Nueva Zelanda", false], [62, "27 Jun", "G", "Ir\u00e1n", "B\u00e9lgica", false], [63, "27 Jun", "H", "Cabo Verde", "Uruguay", false], [64, "27 Jun", "H", "Arabia Saudita", "Espa\u00f1a", false], [65, "27 Jun", "I", "Senegal", "Noruega", false], [66, "27 Jun", "I", "Irak", "Francia", false], [67, "27 Jun", "J", "Argelia", "Jordania", false], [68, "27 Jun", "J", "Austria", "Argentina", true], [69, "27 Jun", "K", "Uzbekist\u00e1n", "DR Congo", false], [70, "27 Jun", "K", "Colombia", "Portugal", false], [71, "27 Jun", "L", "Ghana", "Croacia", false], [72, "27 Jun", "L", "Panam\u00e1", "Inglaterra", false]];
+
+function updateProgress() {
+  let filled = 0;
+  for (let i = 1; i <= TOTAL; i++) {
+    const l = document.getElementById('p'+i+'l');
+    const v = document.getElementById('p'+i+'v');
+    if (l && v && l.value !== '' && v.value !== '') {
+      filled++;
+      document.querySelector('[data-num="'+i+'"]').classList.add('filled');
+      l.classList.add('filled'); v.classList.add('filled');
+    } else {
+      document.querySelector('[data-num="'+i+'"]').classList.remove('filled');
+      if(l) l.classList.remove('filled');
+      if(v) v.classList.remove('filled');
+    }
+  }
+  document.getElementById('filledCount').textContent = filled;
+  document.getElementById('progressFill').style.width = (filled/TOTAL*100)+'%';
+}
+
+document.querySelectorAll('.goal-input').forEach(inp => {
+  inp.addEventListener('input', () => {
+    if (inp.value < 0) inp.value = 0;
+    if (inp.value > 20) inp.value = 20;
+    updateProgress();
+  });
+});
+
+// ── Genera el HTML del comprobante (usado para mail visual Y para la imagen) ──
+function buildComprobanteHTML(nombre, ig, pronosticos) {
+  const semanas = [
+    ["Semana 1 — 11 al 14 Jun", [1,2,3,4,5,6,7,8,9,10,11,12]],
+    ["Semana 2 — 15 al 17 Jun", [13,14,15,16,17,18,19,20,21,22,23,24]],
+    ["Semana 3 — 21 al 23 Jun", [25,26,27,28,29,30,31,32,33,34,35,36]],
+    ["Semana 4 — 24 al 26 Jun", [37,38,39,40,41,42,43,44,45,46,47,48]],
+    ["Semana 5 — 27 Jun",       [49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72]],
+  ];
+  const igFmt = ig.startsWith('@') ? ig : '@'+ig;
+  let html = `<div style="background:#fff;border-radius:12px;padding:24px;max-width:600px;margin:0 auto;border:1px solid #dde3ec;font-family:Arial,sans-serif;color:#1a1f2e;">
+<div style="background:#003087;border-radius:8px;padding:20px;text-align:center;margin-bottom:20px;">
+  <div style="color:#f0b429;font-size:22px;font-weight:700;margin-bottom:4px;">⚽ Prode Mundial 2026</div>
+  <div style="color:rgba(255,255,255,0.8);font-size:13px;">Pronósticos registrados correctamente</div>
+</div>
+<div style="display:flex;gap:12px;margin-bottom:16px;">
+  <div style="background:#d6e8f7;border-radius:6px;padding:8px 14px;font-size:13px;flex:1;">
+    <strong style="display:block;font-size:11px;color:#1A56A0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Participante</strong>${nombre}
+  </div>
+  <div style="background:#d6e8f7;border-radius:6px;padding:8px 14px;font-size:13px;flex:1;">
+    <strong style="display:block;font-size:11px;color:#1A56A0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;">Instagram</strong>${igFmt}
+  </div>
+</div>`;
+
+  let totalFilled = 0;
+  semanas.forEach(([titulo, nums]) => {
+    html += `<div style="font-size:13px;font-weight:700;color:#003087;background:#d6e8f7;border-radius:6px;padding:6px 12px;margin:16px 0 8px;">${titulo}</div>
+<table style="width:100%;border-collapse:collapse;font-size:13px;">`;
+    nums.forEach(num => {
+      const p  = partidos.find(x=>x[0]===num);
+      const l  = pronosticos['p'+num+'l'];
+      const v  = pronosticos['p'+num+'v'];
+      const ok = l!=='' && v!=='';
+      if(ok) totalFilled++;
+      const score   = ok ? `${l} - ${v}` : '–';
+      const rowBg   = p[5] ? 'background:#e8f2fb;' : '';
+      const scoreCl = p[5] ? 'font-size:15px;font-weight:800;color:#003087;' : 'font-size:15px;font-weight:700;color:#003087;';
+      html += `<tr style="${rowBg}">
+        <td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;color:#6b7385;font-size:11px;font-weight:700;width:28px;">P${num}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;color:#6b7385;font-size:11px;width:56px;">${p[1]}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;font-weight:600;">${p[3]} vs ${p[4]}</td>
+        <td style="padding:6px 8px;border-bottom:1px solid #f0f2f5;text-align:right;${scoreCl}">${score}</td>
+      </tr>`;
+    });
+    html += `</table>`;
+  });
+
+  html += `<div style="background:#003087;color:#f0b429;border-radius:8px;padding:12px 16px;text-align:center;margin-top:16px;font-size:15px;font-weight:700;">✅ ${totalFilled} / 72 partidos pronosticados</div>
+<div style="text-align:center;margin-top:20px;font-size:11px;color:#6b7385;">Enviado desde el Prode Mundial 2026 · nico.eze.garcia@gmail.com</div>
+</div>`;
+  return html;
+}
+
+// ── Genera el TSV para pegar en Excel (una fila, columnas separadas por Tab) ──
+function buildTSV(nombre, ig, pronosticos) {
+  const igFmt = ig.startsWith('@') ? ig : '@'+ig;
+  let cols = [nombre, igFmt];
+  for (let i=1; i<=72; i++) {
+    cols.push(pronosticos['p'+i+'l']);
+    cols.push(pronosticos['p'+i+'v']);
+  }
+  return cols.join('\t');
+}
+
+// ── Rellena el div oculto y dispara html2canvas ──
+let _nombreGuardado = '';
+let _igGuardado     = '';
+let _pronosticosGuardados = {};
+
+async function descargarComprobante() {
+  const el = document.getElementById('comprobante');
+  el.innerHTML = buildComprobanteHTML(_nombreGuardado, _igGuardado, _pronosticosGuardados);
+  // Esperar a que el DOM pinte
+  await new Promise(r => setTimeout(r, 200));
+  const canvas = await html2canvas(el, { scale:2, useCORS:true, backgroundColor:'#f4f6f9' });
+  const link   = document.createElement('a');
+  const igSlug = _igGuardado.replace('@','').replace(/\s+/g,'_');
+  link.download = `prode2026_${igSlug}.png`;
+  link.href     = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function submitProde() {
+  const btn    = document.getElementById('btnSubmit');
+  const nombre = document.getElementById('nombre').value.trim();
+  const ig     = document.getElementById('ig').value.trim();
+  const summary = document.getElementById('valSummary');
+  const msgOk  = document.getElementById('msgSuccess');
+  const msgErr = document.getElementById('msgError');
+
+  msgOk.style.display = 'none';
+  msgErr.style.display = 'none';
+  summary.style.display = 'none';
+
+  let errors = [];
+  document.querySelectorAll('.error').forEach(e=>e.classList.remove('error'));
+
+  if (!nombre) {
+    errors.push('Faltó el nombre y apellido.');
+    document.getElementById('nombre').classList.add('error');
+  }
+  if (!ig) {
+    errors.push('Faltó la cuenta de Instagram.');
+    document.getElementById('ig').classList.add('error');
+  }
+
+  let missingPartidos = [];
+  for (let i=1; i<=TOTAL; i++) {
+    const l = document.getElementById('p'+i+'l');
+    const v = document.getElementById('p'+i+'v');
+    if (!l || l.value==='' || !v || v.value==='') {
+      missingPartidos.push(i);
+      if(l) l.classList.add('error');
+      if(v) v.classList.add('error');
+    }
+  }
+  if (missingPartidos.length > 0) {
+    const sample = missingPartidos.slice(0,5).map(n=>'P'+n).join(', ');
+    const extra  = missingPartidos.length > 5 ? ` y ${missingPartidos.length-5} más` : '';
+    errors.push(`Faltan completar ${missingPartidos.length} partidos: ${sample}${extra}.`);
+  }
+
+  if (errors.length) {
+    summary.innerHTML = '⚠️ ' + errors.join(' ');
+    summary.style.display = 'block';
+    summary.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+  }
+
+  // Guardar pronósticos globalmente para el comprobante
+  const pronosticos = {};
+  for (let i=1; i<=TOTAL; i++) {
+    pronosticos['p'+i+'l'] = document.getElementById('p'+i+'l').value;
+    pronosticos['p'+i+'v'] = document.getElementById('p'+i+'v').value;
+  }
+  _nombreGuardado      = nombre;
+  _igGuardado          = ig;
+  _pronosticosGuardados = pronosticos;
+
+  // Mail al admin: TSV listo para pegar en Excel
+  const tsv     = buildTSV(nombre, ig, pronosticos);
+  const subject = `[PRODE 2026] ${nombre} (${ig.startsWith('@')?ig:'@'+ig})`;
+
+  // Mail visual al participante: HTML bonito
+  const comprobanteHTML = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="background:#f4f6f9;margin:0;padding:20px;">${buildComprobanteHTML(nombre, ig, pronosticos)}</body></html>`;
+
+  btn.disabled = true;
+  document.getElementById('btnText').innerHTML = '<span class="spinner"></span> Enviando...';
+
+  try {
+    const payload = {
+      service_id:  'service_hkjqdmm',
+      template_id: 'template_fqr3edl',
+      user_id:     'INWTmBDHyur2JAFCd',
+      template_params: {
+        to_email:  ADMIN_MAIL,
+        from_name: nombre,
+        from_ig:   ig.startsWith('@') ? ig : '@'+ig,
+        subject:   subject,
+        message:   `<h2 style="color:#003087;font-family:Arial,sans-serif;">Fila para pegar en Excel</h2>
+<p style="font-family:Arial,sans-serif;font-size:13px;color:#444;margin-bottom:6px;">
+  1. Abrí tu Excel<br>
+  2. Hacé clic en la celda <strong>A</strong> de la próxima fila vacía<br>
+  3. Copiá el texto de abajo y pegá con <strong>Ctrl+V</strong> (o Cmd+V en Mac)
+</p>
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#888;margin-bottom:4px;">⚠️ Copiá todo el contenido del recuadro gris de abajo:</p>
+<pre style="background:#f0f0f0;border:1px solid #ccc;border-radius:6px;padding:12px;font-size:11px;white-space:pre;overflow-x:auto;font-family:monospace;">${tsv}</pre>
+<hr style="margin:24px 0;border:none;border-top:1px solid #dde3ec;">
+${buildComprobanteHTML(nombre, ig, pronosticos)}`,
+      }
+    };
+
+    const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+
+    if (res.ok || res.status===200) {
+      document.getElementById('successDetail').innerHTML =
+        `Tu planilla llegó a Nico. ¡Suerte en el prode! <br>
+         <span style="font-size:0.85rem;color:#1e6b1e;">Descargá tu comprobante como imagen para guardarlo.</span>`;
+      msgOk.style.display = 'block';
+      btn.style.display   = 'none';
+      msgOk.scrollIntoView({behavior:'smooth',block:'center'});
+    } else {
+      const txt = await res.text();
+      throw new Error(txt || res.statusText);
+    }
+  } catch(err) {
+    document.getElementById('errorDetail').innerHTML =
+      `No se pudo enviar.<br><em>${err.message}</em>`;
+    msgErr.style.display = 'block';
+    msgErr.scrollIntoView({behavior:'smooth',block:'nearest'});
+    btn.disabled = false;
+    document.getElementById('btnText').innerHTML = 'Enviar mi prode &#128231;';
+  }
+}
+</script>
+
+</body>
+</html>
